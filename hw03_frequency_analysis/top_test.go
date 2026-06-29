@@ -79,4 +79,9 @@ func TestTop10(t *testing.T) {
 			require.Equal(t, expected, Top10(text))
 		}
 	})
+	t.Run("test with punctuation and special characters", func(t *testing.T) {
+		text := "hello, world! hello, world! hello, world!"
+		expected := []string{"hello,", "world!"}
+		require.Equal(t, expected, Top10(text))
+	})
 }
